@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BENGKEL MOTOR MANDIRI JAYA - Servis, Sparepart & Darurat 24 Jam</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            800: '#1e2229',
+                            900: '#15181e',
+                            950: '#0d0f13',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar halus untuk pengalaman mobile-app */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(249, 115, 22, 0.35);
+            border-radius: 9999px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animasi transisi tab */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-tab {
+            animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Pola karbon / otomotif gelap */
+        .carbon-hero {
+            background-color: #111318;
+            background-image:
+                radial-gradient(at 90% 10%, rgba(249, 115, 22, 0.28) 0px, transparent 55%),
+                radial-gradient(at 10% 90%, rgba(220, 38, 38, 0.25) 0px, transparent 55%);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-orange-500 selection:text-white flex justify-center min-h-screen">
+
+    <!-- Mobile App Shell Container (max-w-[480px] di desktop, full-width di HP) -->
+    <div class="w-full max-w-[480px] bg-charcoal-950 min-h-screen shadow-[0_0_50px_rgba(0,0,0,0.85)] relative flex flex-col border-x border-slate-800/80 overflow-x-hidden">
+
+        <!-- ========================================================= -->
+        <!-- STICKY TOP HEADER                                         -->
+        <!-- ========================================================= -->
+        <header class="sticky top-0 z-40 bg-charcoal-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex items-center justify-between shadow-lg">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('beranda')">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white shadow-md shadow-orange-600/30 shrink-0">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-extrabold text-[13px] tracking-tight text-white leading-none">MANDIRI JAYA</h1>
+                        <span id="shopStatusBadge" class="px-1.5 py-0.5 text-[9px] font-extrabold rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            BUKA
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-medium mt-0.5">Bengkel Motor &amp; Sparepart</p>
+                </div>
+            </div>
+
+            <!-- Tombol Darurat / Panggil Mekanik -->
+            <button onclick="triggerEmergencyBooking()" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 active:scale-95 transition text-white text-[11px] font-extrabold flex items-center gap-1.5 shadow-md shadow-red-600/30">
+                <i data-lucide="siren" class="w-3.5 h-3.5 animate-bounce"></i>
+                Darurat
+            </button>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 pb-28">
+
+            <!-- ========================================================= -->
+            <!-- TAB 1: BERANDA                                            -->
+            <!-- ========================================================= -->
+            <section id="tab-beranda" class="tab-section animate-tab space-y-5 p-4">
+
+                <!-- Hero Banner Promo Servis -->
+                <div class="carbon-hero rounded-3xl p-5 border border-slate-800 relative overflow-hidden shadow-xl">
+                    <div class="absolute -right-8 -top-8 w-36 h-36 bg-orange-500/15 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-[10px] font-extrabold uppercase tracking-wider mb-2.5">
+                            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                            <span>Promo Spesial Bulan Ini</span>
+                        </div>
+                        <h2 class="text-xl font-extrabold leading-snug text-white">
+                            Paket Servis Lengkap + Ganti Oli <span class="text-orange-400">Hemat 20%</span>
+                        </h2>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                            Tarikan enteng kembali! Termasuk pembersihan injeksi/karbu, cek CVT, stel rantai, dan gratis cek tekanan angin nitrogen.
+                        </p>
+
+                        <div class="mt-4 flex gap-2.5">
+                            <button onclick="selectPromoAndBook()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 active:scale-95 transition text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-orange-600/25">
+                                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                                Booking Promo
+                            </button>
+                            <button onclick="triggerEmergencyBooking()" class="py-2.5 px-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 transition text-orange-400 font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-700">
+                                <i data-lucide="bike" class="w-4 h-4"></i>
+                                Home Service
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Grid (4 Menu Cepat) -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Akses Cepat Layanan</h3>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="switchTab('booking')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-charcoal-900 border border-slate-800 hover:border-orange-500/50 active:scale-95 transition">
+                            <div class="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center">
+                                <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-200 text-center leading-tight">Booking Servis</span>
+                        </button>
+
+                        <button onclick="switchTab('layanan')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-charcoal-900 border border-slate-800 hover:border-orange-500/50 active:scale-95 transition">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                                <i data-lucide="cog" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-200 text-center leading-tight">Oli &amp; Part</span>
+                        </button>
+
+                        <button onclick="triggerEmergencyBooking()" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-charcoal-900 border border-slate-800 hover:border-red-500/50 active:scale-95 transition">
+                            <div class="w-10 h-10 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-200 text-center leading-tight">Mogok / Darurat</span>
+                        </button>
+
+                        <button onclick="switchTab('layanan')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-charcoal-900 border border-slate-800 hover:border-orange-500/50 active:scale-95 transition">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-200 text-center leading-tight">Cek Biaya</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Layanan Unggulan -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                            <span class="w-1.5 h-4 rounded-full bg-orange-500"></span>
+                            Layanan Unggulan Kami
+                        </h3>
+                        <button onclick="switchTab('layanan')" class="text-xs font-bold text-orange-400 hover:underline">Lihat Harga →</button>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div onclick="quickAddAndGo('pkt-1')" class="bg-charcoal-900 p-3.5 rounded-2xl border border-slate-800 hover:border-orange-500/40 flex items-center gap-3 cursor-pointer active:scale-[0.99] transition">
+                            <div class="w-11 h-11 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="gauge" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="text-xs font-extrabold text-white truncate">Servis Rutin / Tune Up Lengkap</h4>
+                                    <span class="text-xs font-extrabold text-orange-400 shrink-0">Rp 65.000</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Bersih throttle body/karbu, cek busi, filter udara, rem &amp; rantai.</p>
+                            </div>
+                        </div>
+
+                        <div onclick="quickAddAndGo('oli-1')" class="bg-charcoal-900 p-3.5 rounded-2xl border border-slate-800 hover:border-orange-500/40 flex items-center gap-3 cursor-pointer active:scale-[0.99] transition">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="droplets" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="text-xs font-extrabold text-white truncate">Ganti Oli Mesin &amp; Filter Oli</h4>
+                                    <span class="text-xs font-extrabold text-orange-400 shrink-0">Mulai Rp 55rb</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Tersedia MPX, SPX, Yamalube, Shell Advance &amp; Motul.</p>
+                            </div>
+                        </div>
+
+                        <div onclick="quickAddAndGo('pkt-2')" class="bg-charcoal-900 p-3.5 rounded-2xl border border-slate-800 hover:border-orange-500/40 flex items-center gap-3 cursor-pointer active:scale-[0.99] transition">
+                            <div class="w-11 h-11 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="settings-2" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="text-xs font-extrabold text-white truncate">Servis CVT Matic Anti Gredek</h4>
+                                    <span class="text-xs font-extrabold text-orange-400 shrink-0">Rp 50.000</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Pembersihan puli depan-belakang, kampas ganda &amp; grease CVT.</p>
+                            </div>
+                        </div>
+
+                        <div onclick="quickAddAndGo('aki-1')" class="bg-charcoal-900 p-3.5 rounded-2xl border border-slate-800 hover:border-orange-500/40 flex items-center gap-3 cursor-pointer active:scale-[0.99] transition">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="text-xs font-extrabold text-white truncate">Kelistrikan, Scanner FI &amp; Reset ECU</h4>
+                                    <span class="text-xs font-extrabold text-orange-400 shrink-0">Rp 45.000</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Deteksi kode kerusakan sensor injeksi, cek pengisian aki &amp; lampu.</p>
+                            </div>
+                        </div>
+
+                        <div onclick="quickAddAndGo('ban-1')" class="bg-charcoal-900 p-3.5 rounded-2xl border border-slate-800 hover:border-orange-500/40 flex items-center gap-3 cursor-pointer active:scale-[0.99] transition">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="circle-dot" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="text-xs font-extrabold text-white truncate">Tambal Ban Tubeless &amp; Ganti Ban</h4>
+                                    <span class="text-xs font-extrabold text-orange-400 shrink-0">Mulai Rp 15rb</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Tambal tubeless press/cacing rapi &amp; penggantian ban berbagai ukuran.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Operasional & Kontak Langsung -->
+                <div class="bg-charcoal-900 rounded-3xl p-4 border border-slate-800 space-y-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-extrabold text-white">Jam Operasional Bengkel</h4>
+                            <p class="text-[11px] text-slate-300 mt-0.5">Senin – Minggu: <span class="text-orange-400 font-bold">08.00 – 17.30 WIB</span></p>
+                            <p class="text-[10px] text-slate-400">Layanan Darurat Mogok / Panggil Mekanik s/d 21.00 WIB</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 pt-2.5 border-t border-slate-800">
+                        <div class="w-9 h-9 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-extrabold text-white">Lokasi Bengkel</h4>
+                            <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">Jl. Raya Lintas Tengah No. 88, Kec. Kalirejo, Kab. Lampung Tengah, Lampung</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/6281279880099?text=Halo%20Bengkel%20Motor%20Mandiri%20Jaya,%20saya%20ingin%20konsultasi%20servis%20motor." target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-98 transition text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/30">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Chat Mekanik via WhatsApp
+                    </a>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- TAB 2: LAYANAN & SPAREPART (KATALOG + ESTIMASI BIAYA)     -->
+            <!-- ========================================================= -->
+            <section id="tab-layanan" class="tab-section hidden animate-tab space-y-4 p-4">
+
+                <div class="bg-gradient-to-r from-charcoal-900 to-slate-900 rounded-3xl p-4 border border-slate-800">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-400">Daftar Harga Transparan</span>
+                    <h2 class="text-lg font-extrabold text-white mt-0.5">Katalog Jasa &amp; Sparepart</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Pilih item di bawah untuk menghitung estimasi biaya servis secara otomatis.</p>
+                </div>
+
+                <!-- Pencarian Cepat Item -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="catalogSearchInput" oninput="renderCatalog()" placeholder="Cari oli, kampas rem, CVT, ban, aki..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-charcoal-900 border border-slate-800 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500 transition">
+                </div>
+
+                <!-- Filter Kategori Pills -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="setCatalogCategory('Semua', this)" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-orange-500 text-white shrink-0 transition">Semua</button>
+                    <button onclick="setCatalogCategory('Paket Servis', this)" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-charcoal-900 text-slate-300 border border-slate-800 shrink-0 transition">Paket Servis</button>
+                    <button onclick="setCatalogCategory('Oli Mesin & Gardan', this)" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-charcoal-900 text-slate-300 border border-slate-800 shrink-0 transition">Oli Mesin &amp; Gardan</button>
+                    <button onclick="setCatalogCategory('Ban & Velg', this)" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-charcoal-900 text-slate-300 border border-slate-800 shrink-0 transition">Ban &amp; Velg</button>
+                    <button onclick="setCatalogCategory('Kampas Rem & CVT', this)" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-charcoal-900 text-slate-300 border border-slate-800 shrink-0 transition">Kampas Rem &amp; CVT</button>
+                    <button onclick="setCatalogCategory('Aki & Kelistrikan', this)" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-charcoal-900 text-slate-300 border border-slate-800 shrink-0 transition">Aki &amp; Kelistrikan</button>
+                </div>
+
+                <!-- List Item Layanan & Sparepart -->
+                <div id="catalogListContainer" class="space-y-2.5 pb-12">
+                    <!-- Diisi otomatis via JavaScript -->
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- TAB 3: BOOKING SERVIS                                     -->
+            <!-- ========================================================= -->
+            <section id="tab-booking" class="tab-section hidden animate-tab space-y-4 p-4">
+
+                <div class="bg-gradient-to-r from-orange-600 to-red-700 rounded-3xl p-4 text-white shadow-lg">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-100">Tanpa Antre Lama</span>
+                    <h2 class="text-lg font-extrabold mt-0.5">Formulir Booking Servis</h2>
+                    <p class="text-xs text-orange-100/90 mt-0.5">Jadwalkan servis rutin di bengkel atau panggil mekanik ke lokasi Anda.</p>
+                </div>
+
+                <form id="bookingForm" onsubmit="submitBooking(event)" class="bg-charcoal-900 rounded-3xl p-4 border border-slate-800 space-y-4">
+
+                    <!-- Jenis Layanan: Datang ke Bengkel vs Home Service -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1.5">Pilih Metode Layanan *</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="serviceMode" value="Datang ke Bengkel" checked onchange="toggleAddressField()" class="peer sr-only">
+                                <div class="p-3 rounded-2xl bg-charcoal-950 border border-slate-800 peer-checked:border-orange-500 peer-checked:bg-orange-500/10 transition text-center">
+                                    <i data-lucide="store" class="w-5 h-5 mx-auto text-orange-400 mb-1"></i>
+                                    <span class="text-xs font-extrabold text-white block">Ke Bengkel</span>
+                                    <span class="text-[10px] text-slate-400">Sesuai jadwal slot</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="serviceMode" value="Panggil Mekanik / Darurat" onchange="toggleAddressField()" class="peer sr-only">
+                                <div class="p-3 rounded-2xl bg-charcoal-950 border border-slate-800 peer-checked:border-red-500 peer-checked:bg-red-500/10 transition text-center">
+                                    <i data-lucide="siren" class="w-5 h-5 mx-auto text-red-400 mb-1"></i>
+                                    <span class="text-xs font-extrabold text-white block">Home / Darurat</span>
+                                    <span class="text-[10px] text-slate-400">Mekanik ke lokasi</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Alamat Jemput/Lokasi (Muncul otomatis jika Home Service / Darurat dipilih) -->
+                    <div id="emergencyAddressWrap" class="hidden p-3 rounded-2xl bg-red-950/30 border border-red-500/30 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-[11px] font-bold text-red-300">Alamat / Titik Lokasi Motor *</label>
+                            <button type="button" onclick="detectMotorLocation()" class="text-[10px] font-bold bg-red-600 text-white px-2 py-0.5 rounded-md">Deteksi GPS</button>
+                        </div>
+                        <textarea id="bookLocation" rows="2" placeholder="Tulis alamat rumah atau patokan jalan lokasi motor mogok..." class="w-full px-3 py-2 rounded-xl bg-charcoal-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-red-500"></textarea>
+                    </div>
+
+                    <!-- Data Pelanggan -->
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Nama Pelanggan *</label>
+                            <input type="text" id="bookName" required placeholder="Nama lengkap Anda" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-orange-500 transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Nomor WhatsApp Aktif *</label>
+                            <input type="tel" id="bookPhone" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-orange-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- Data Kendaraan -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Jenis &amp; Tipe Motor *</label>
+                            <input type="text" id="bookBike" list="bikeSuggestions" required placeholder="Misal: Honda Vario 150" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-orange-500 transition">
+                            <datalist id="bikeSuggestions">
+                                <option value="Honda Beat FI / Street">
+                                <option value="Honda Vario 125 / 150 / 160">
+                                <option value="Honda PCX 150 / 160">
+                                <option value="Honda Scoopy">
+                                <option value="Honda Supra X 125 / Revo">
+                                <option value="Honda CRF 150L / CB150R">
+                                <option value="Yamaha NMAX 155">
+                                <option value="Yamaha Aerox 155">
+                                <option value="Yamaha Mio M3 / Gear">
+                                <option value="Yamaha Vixion / R15">
+                                <option value="Kawasaki KLX 150">
+                                <option value="Suzuki Satria FU 150">
+                            </datalist>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">No. Polisi</label>
+                            <input type="text" id="bookPlate" placeholder="BE 1234 XX" class="w-full px-3 py-2.5 rounded-xl bg-charcoal-950 border border-slate-800 text-xs text-white uppercase focus:outline-none focus:border-orange-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- Tanggal & Slot Jam -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Tanggal Servis *</label>
+                            <input type="date" id="bookDate" required class="w-full px-3 py-2.5 rounded-xl bg-charcoal-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-orange-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Slot Jam *</label>
+                            <select id="bookTime" required class="w-full px-3 py-2.5 rounded-xl bg-charcoal-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-orange-500 transition">
+                                <option value="08.00 - 09.30 WIB">08.00 - 09.30 WIB</option>
+                                <option value="09.30 - 11.00 WIB">09.30 - 11.00 WIB</option>
+                                <option value="11.00 - 12.30 WIB">11.00 - 12.30 WIB</option>
+                                <option value="13.00 - 14.30 WIB">13.00 - 14.30 WIB</option>
+                                <option value="14.30 - 16.00 WIB">14.30 - 16.00 WIB</option>
+                                <option value="16.00 - 17.00 WIB">16.00 - 17.00 WIB</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Item / Sparepart Terpilih -->
+                    <div class="p-3.5 rounded-2xl bg-charcoal-950 border border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                                <i data-lucide="shopping-bag" class="w-4 h-4 text-orange-400"></i>
+                                Layanan &amp; Part Dipilih
+                            </span>
+                            <button type="button" onclick="switchTab('layanan')" class="text-[11px] font-bold text-orange-400 hover:underline">+ Tambah Item</button>
+                        </div>
+
+                        <div id="bookingSelectedItemsList" class="space-y-1.5">
+                            <!-- Diisi otomatis dari keranjang estimasi -->
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-slate-400">Estimasi Total Biaya</span>
+                            <span id="bookingTotalEstimate" class="text-sm font-extrabold text-orange-400">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Keluhan Tambahan -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Keluhan Tambahan Motor (Opsional)</label>
+                        <textarea id="bookNotes" rows="2" placeholder="Contoh: Tarikan awal gredek, rem depan bunyi berdecit, atau starter kadang susah..." class="w-full px-3.5 py-2 rounded-xl bg-charcoal-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-orange-500 transition"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 active:scale-[0.99] transition text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-600/30">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        Buat Jadwal Booking Servis
+                    </button>
+                </form>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- TAB 4: RIWAYAT & PROFIL BENGKEL                           -->
+            <!-- ========================================================= -->
+            <section id="tab-profil" class="tab-section hidden animate-tab space-y-5 p-4">
+
+                <!-- Riwayat Booking Pengguna -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
+                            <i data-lucide="history" class="w-4 h-4 text-orange-400"></i>
+                            Riwayat Booking Servis Saya
+                        </h2>
+                        <span id="historyCountBadge" class="text-[11px] font-bold text-slate-400">0 booking</span>
+                    </div>
+
+                    <div id="bookingHistoryContainer" class="space-y-2.5">
+                        <!-- Diisi otomatis dari localStorage -->
+                    </div>
+                </div>
+
+                <!-- Profil Bengkel Motor Mandiri Jaya -->
+                <div class="bg-charcoal-900 rounded-3xl p-4 border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white shrink-0">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-extrabold text-orange-400 uppercase">Profil Bengkel</span>
+                            <h3 class="text-sm font-extrabold text-white">BENGKEL MOTOR MANDIRI JAYA</h3>
+                            <p class="text-[11px] text-slate-400">Spesialis Matic, Bebek, Sport &amp; Injeksi</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Berdiri sejak 2016, Bengkel Motor Mandiri Jaya berkomitmen memberikan layanan perawatan dan perbaikan sepeda motor yang jujur, transparan harga, dan bergaransi. Ditangani langsung oleh mekanik bersertifikat dengan peralatan diagnostik modern.
+                    </p>
+
+                    <!-- Fasilitas Bengkel -->
+                    <div>
+                        <h4 class="text-xs font-extrabold text-white mb-2">Fasilitas &amp; Jaminan Pelanggan</h4>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="p-2.5 rounded-2xl bg-charcoal-950 border border-slate-800 flex items-center gap-2">
+                                <i data-lucide="wifi" class="w-4 h-4 text-orange-400 shrink-0"></i>
+                                <span class="text-[11px] font-semibold text-slate-200">Ruang Tunggu WiFi</span>
+                            </div>
+                            <div class="p-2.5 rounded-2xl bg-charcoal-950 border border-slate-800 flex items-center gap-2">
+                                <i data-lucide="coffee" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span class="text-[11px] font-semibold text-slate-200">Kopi &amp; Teh Gratis</span>
+                            </div>
+                            <div class="p-2.5 rounded-2xl bg-charcoal-950 border border-slate-800 flex items-center gap-2">
+                                <i data-lucide="award" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span class="text-[11px] font-semibold text-slate-200">Garansi Servis 7 Hari</span>
+                            </div>
+                            <div class="p-2.5 rounded-2xl bg-charcoal-950 border border-slate-800 flex items-center gap-2">
+                                <i data-lucide="wrench" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                                <span class="text-[11px] font-semibold text-slate-200">Mekanik Berpengalaman</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni Pelanggan -->
+                <div class="space-y-2.5">
+                    <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                        <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                        Ulasan Pelanggan Setia
+                    </h3>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <div class="bg-charcoal-900 p-3.5 rounded-2xl border border-slate-800">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-extrabold text-white">Rian Hidayat • Honda Vario 150</span>
+                                <span class="text-[11px] text-amber-400 font-bold">★★★★★</span>
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">"Servis CVT di sini mantap, gredek langsung hilang total. Harga sparepart dijelaskan di awal sebelum diganti, jadi tenang."</p>
+                        </div>
+                        <div class="bg-charcoal-900 p-3.5 rounded-2xl border border-slate-800">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-extrabold text-white">Deni Kurniawan • Yamaha NMAX</span>
+                                <span class="text-[11px] text-amber-400 font-bold">★★★★★</span>
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">"Kemarin motor mogok di jalan sore-sore, pakai fitur darurat mekaniknya langsung datang bawa aki baru. Sangat membantu!"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peta Lokasi & Salin Alamat -->
+                <div class="bg-charcoal-900 rounded-3xl p-3.5 border border-slate-800 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-orange-400"></i>
+                            Peta Lokasi Bengkel
+                        </h3>
+                        <button onclick="copyWorkshopAddress()" class="text-[11px] font-bold text-orange-400 hover:underline flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3 h-3"></i> Salin Alamat
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Jl. Raya Lintas Tengah No. 88, Kec. Kalirejo, Kab. Lampung Tengah, Lampung 34174</p>
+                    <div class="rounded-2xl overflow-hidden border border-slate-800 h-48 bg-slate-900">
+                        <iframe
+                            title="Peta Bengkel Motor Mandiri Jaya"
+                            src="https://maps.google.com/maps?q=Kalirejo,%20Kabupaten%20Lampung%20Tengah,%20Lampung&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- ========================================================= -->
+        <!-- FLOATING ESTIMATION BAR (Muncul jika ada item dipilih)    -->
+        <!-- ========================================================= -->
+        <div id="floatingEstimateBar" class="fixed bottom-[70px] w-full max-w-[480px] z-30 px-3 hidden">
+            <div class="bg-gradient-to-r from-orange-600 to-red-600 rounded-2xl p-3 shadow-2xl shadow-orange-950/80 border border-orange-400/40 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <span id="floatingItemCount" class="text-[10px] font-extrabold uppercase text-orange-100 block">0 Item Dipilih</span>
+                    <span id="floatingTotalPrice" class="text-sm font-extrabold text-white">Rp 0</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="clearCart()" class="p-2 rounded-xl bg-black/25 hover:bg-black/40 text-white transition" title="Kosongkan Pilihan">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="switchTab('booking')" class="px-3.5 py-2 rounded-xl bg-white text-slate-950 font-extrabold text-xs flex items-center gap-1 shadow-md active:scale-95 transition">
+                        Lanjut Booking
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- FIXED BOTTOM NAVIGATION BAR (4 TAB UTAMA)                 -->
+        <!-- ========================================================= -->
+        <nav class="fixed bottom-0 w-full max-w-[480px] z-40 bg-charcoal-900/95 backdrop-blur-md border-t border-slate-800 px-2 py-2 shadow-[0_-6px_25px_rgba(0,0,0,0.5)]">
+            <div class="grid grid-cols-4 gap-1">
+                <button onclick="switchTab('beranda')" data-nav="beranda" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-orange-400 transition">
+                    <div class="nav-icon-wrap p-1.5 rounded-xl bg-orange-500/15 mb-0.5 transition">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[11px] font-bold">Beranda</span>
+                </button>
+
+                <button onclick="switchTab('layanan')" data-nav="layanan" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-orange-400 transition relative">
+                    <div class="nav-icon-wrap p-1.5 rounded-xl mb-0.5 transition">
+                        <i data-lucide="wrench" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[11px] font-medium">Layanan</span>
+                </button>
+
+                <button onclick="switchTab('booking')" data-nav="booking" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-orange-400 transition relative">
+                    <span id="navBookingBadge" class="hidden absolute top-0.5 right-5 w-4 h-4 rounded-full bg-orange-500 text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
+                    <div class="nav-icon-wrap p-1.5 rounded-xl mb-0.5 transition">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[11px] font-medium">Booking</span>
+                </button>
+
+                <button onclick="switchTab('profil')" data-nav="profil" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-orange-400 transition">
+                    <div class="nav-icon-wrap p-1.5 rounded-xl mb-0.5 transition">
+                        <i data-lucide="user-circle" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[11px] font-medium">Riwayat/Profil</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- MODAL STRUK BOOKING & KONFIRMASI WHATSAPP                 -->
+        <!-- ========================================================= -->
+        <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4">
+            <div class="bg-charcoal-900 border border-slate-700 w-full max-w-[400px] rounded-3xl p-5 shadow-2xl animate-tab space-y-4">
+                <div class="text-center">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mb-2">
+                        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Booking Servis Berhasil!</h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Simpan kode booking di bawah &amp; konfirmasi ke WhatsApp bengkel.</p>
+                </div>
+
+                <!-- Struk Estimasi Biaya -->
+                <div class="p-3.5 rounded-2xl bg-charcoal-950 border border-dashed border-orange-500/50 space-y-2 text-xs">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                        <span class="text-slate-400">Kode Booking</span>
+                        <span id="receiptCode" class="font-extrabold text-orange-400 tracking-wider">SRV-2026-0000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Pelanggan</span>
+                        <span id="receiptName" class="font-bold text-white">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Motor</span>
+                        <span id="receiptBike" class="font-bold text-white">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Jadwal</span>
+                        <span id="receiptSchedule" class="font-bold text-white text-right">-</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800 flex justify-between items-center">
+                        <span class="text-slate-300 font-bold">Estimasi Biaya</span>
+                        <span id="receiptTotal" class="text-sm font-extrabold text-orange-400">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <a id="receiptWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Konfirmasi via WhatsApp
+                    </a>
+                    <button onclick="closeReceiptAndViewHistory()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition">
+                        Lihat di Riwayat Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 border border-orange-500/40 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="check-circle" class="w-4 h-4 text-orange-400"></i>
+            <span id="toastText">Notifikasi</span>
+        </div>
+
+    </div>
+
+    <script>
+        // =========================================================================
+        // DATA KATALOG LAYANAN & SPAREPART
+        // =========================================================================
+        const catalogItems = [
+            // Paket Servis
+            { id: 'pkt-1', category: 'Paket Servis', name: 'Servis Rutin / Tune Up Lengkap', price: 65000, desc: 'Pembersihan throttle body/karbu, cek busi, filter udara, rem, & rantai.' },
+            { id: 'pkt-2', category: 'Paket Servis', name: 'Servis CVT Matic Anti Gredek', price: 50000, desc: 'Bongkar & bersih puli depan belakang, kampas ganda, kasih grease CVT.' },
+            { id: 'pkt-promo', category: 'Paket Servis', name: 'Paket Promo: Tune Up + Oli MPX2', price: 98000, desc: 'Diskon 20%! Servis lengkap injeksi/karbu + Oli MPX2 0.8L.' },
+            { id: 'pkt-3', category: 'Paket Servis', name: 'Home Service / Panggil Darurat', price: 35000, desc: 'Biaya transportasi mekanik ke lokasi area sekitar bengkel.' },
+
+            // Oli Mesin & Gardan
+            { id: 'oli-1', category: 'Oli Mesin & Gardan', name: 'Oli AHM MPX2 0.8L (Matic)', price: 58000, desc: 'Oli resmi motor matic Honda (Beat, Vario, Scoopy) + gratis jasa ganti.' },
+            { id: 'oli-2', category: 'Oli Mesin & Gardan', name: 'Oli Yamalube Power Matic 0.8L', price: 56000, desc: 'Pelumas standar motor matic Yamaha (Mio, Gear, Fino).' },
+            { id: 'oli-3', category: 'Oli Mesin & Gardan', name: 'Oli Shell Advance AX7 Matic 1L', price: 78000, desc: 'Oli sintetik tarikan halus untuk NMAX, PCX, Aerox, Vario 150/160.' },
+            { id: 'oli-4', category: 'Oli Mesin & Gardan', name: 'Oli Gardan / Gear Matic (120ml)', price: 18000, desc: 'Melindungi gigi transmisi rasio matic agar tidak berisik.' },
+
+            // Ban & Velg
+            { id: 'ban-1', category: 'Ban & Velg', name: 'Tambal Ban Tubeless Press/Cacing', price: 15000, desc: 'Tambal bocor cepat, rapi, dan kuat untuk ban tubeless.' },
+            { id: 'ban-2', category: 'Ban & Velg', name: 'Ban Luar Tubeless 80/90-14 (Depan)', price: 215000, desc: 'Ban tubeless kompon medium awet & grip mantap (termasuk pasang).' },
+            { id: 'ban-3', category: 'Ban & Velg', name: 'Ban Luar Tubeless 90/90-14 (Belakang)', price: 255000, desc: 'Ban belakang matic standar (termasuk jasa bongkar pasang mesin).' },
+            { id: 'ban-4', category: 'Ban & Velg', name: 'Cairan Anti Bocor Ban Tubeless', price: 35000, desc: 'Perlindungan otomatis saat ban tertusuk paku di jalan.' },
+
+            // Kampas Rem & CVT
+            { id: 'cvt-1', category: 'Kampas Rem & CVT', name: 'Kampas Rem Depan Cakram (Dispad)', price: 48000, desc: 'Pengereman pakem, tidak merusak piringan cakram (plus pasang).' },
+            { id: 'cvt-2', category: 'Kampas Rem & CVT', name: 'Kampas Rem Belakang Tromol', price: 55000, desc: 'Kampas rem tromol original awet (termasuk bersih tromol).' },
+            { id: 'cvt-3', category: 'Kampas Rem & CVT', name: 'V-Belt + Roller Set Original', price: 165000, desc: 'Satu paket sabuk V-Belt dan roller matic original.' },
+            { id: 'cvt-4', category: 'Kampas Rem & CVT', name: 'Gir Set & Rantai Motor Bebek/Sport', price: 175000, desc: 'Satu set gir depan, gir belakang, dan rantai baja kuat.' },
+
+            // Aki & Kelistrikan
+            { id: 'aki-1', category: 'Aki & Kelistrikan', name: 'Scanner Injeksi (FI) & Reset ECU', price: 45000, desc: 'Hapus kode histori kerusakan sensor & kalibrasi bukaan gas.' },
+            { id: 'aki-2', category: 'Aki & Kelistrikan', name: 'Aki Kering MF 12V 3.5Ah (GTZ5S)', price: 210000, desc: 'Aki kering bebas perawatan untuk Beat, Vario 110, Mio, Supra.' },
+            { id: 'aki-3', category: 'Aki & Kelistrikan', name: 'Aki Kering MF 12V 5Ah (GTZ6V)', price: 265000, desc: 'Aki daya besar untuk Vario 125/150, PCX, NMAX, Satria FU.' },
+            { id: 'aki-4', category: 'Aki & Kelistrikan', name: 'Bohlam Lampu Utama LED Putih Terang', price: 55000, desc: 'Lampu depan LED hemat aki, fokus, dan terang di malam hari.' }
+        ];
+
+        const BOOKINGS_STORAGE_KEY = 'mandiri_jaya_bookings_v1';
+        let selectedCartIds = [];
+        let activeCatalogCategory = 'Semua';
+        let bookingHistory = [];
+
+        // =========================================================================
+        // INITIALIZATION
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            setDefaultBookingDate();
+            updateShopOpenStatus();
+            loadBookingsFromStorage();
+            renderCatalog();
+            syncCartUI();
+            renderBookingHistory();
+            lucide.createIcons();
+        });
+
+        function setDefaultBookingDate() {
+            const dateInput = document.getElementById('bookDate');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+        }
+
+        // Cek Status Buka / Tutup Bengkel Real-Time (08.00 - 17.30 WIB)
+        function updateShopOpenStatus() {
+            const badge = document.getElementById('shopStatusBadge');
+            const now = new Date();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const currentMinutes = hour * 60 + minute;
+
+            const openMinutes = 8 * 60;       // 08:00
+            const closeMinutes = 17 * 60 + 30; // 17:30
+
+            if (currentMinutes >= openMinutes && currentMinutes <= closeMinutes) {
+                badge.className = 'px-1.5 py-0.5 text-[9px] font-extrabold rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>BUKA`;
+            } else {
+                badge.className = 'px-1.5 py-0.5 text-[9px] font-extrabold rounded-md bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center gap-1';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>TUTUP (SIAGA DARURAT)`;
+            }
+        }
+
+        // =========================================================================
+        // NAVIGASI TAB
+        // =========================================================================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.remove('animate-tab');
+                void target.offsetWidth;
+                target.classList.add('animate-tab');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const wrap = btn.querySelector('.nav-icon-wrap');
+                const label = btn.querySelector('span:last-child');
+                if (btn.dataset.nav === tabName) {
+                    btn.classList.remove('text-slate-400');
+                    btn.classList.add('text-orange-400');
+                    wrap.classList.add('bg-orange-500/15');
+                    label.classList.remove('font-medium');
+                    label.classList.add('font-bold');
+                } else {
+                    btn.classList.add('text-slate-400');
+                    btn.classList.remove('text-orange-400');
+                    wrap.classList.remove('bg-orange-500/15');
+                    label.classList.add('font-medium');
+                    label.classList.remove('font-bold');
+                }
+            });
+
+            // Sembunyikan floating bar saat sedang berada di tab Booking agar tidak menutupi tombol submit
+            syncCartUI(tabName);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // KATALOG & KALKULATOR ESTIMASI BIAYA
+        // =========================================================================
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num).toLocaleString('id-ID');
+        }
+
+        function setCatalogCategory(category, btnEl) {
+            activeCatalogCategory = category;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-orange-500', 'text-white', 'font-extrabold');
+                btn.classList.add('bg-charcoal-900', 'text-slate-300', 'border', 'border-slate-800', 'font-semibold');
+            });
+            btnEl.classList.remove('bg-charcoal-900', 'text-slate-300', 'border', 'border-slate-800', 'font-semibold');
+            btnEl.classList.add('bg-orange-500', 'text-white', 'font-extrabold');
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const container = document.getElementById('catalogListContainer');
+            const query = (document.getElementById('catalogSearchInput')?.value || '').trim().toLowerCase();
+
+            const filtered = catalogItems.filter(item => {
+                const matchCat = activeCatalogCategory === 'Semua' || item.category === activeCatalogCategory;
+                const matchSearch = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-charcoal-900 rounded-3xl p-8 text-center border border-slate-800">
+                        <p class="text-xs font-bold text-slate-300">Layanan atau sparepart tidak ditemukan</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Coba kata kunci lain atau pilih kategori "Semua".</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const isSelected = selectedCartIds.includes(item.id);
+                return `
+                <div class="bg-charcoal-900 p-3.5 rounded-2xl border ${isSelected ? 'border-orange-500/70 bg-orange-500/5' : 'border-slate-800'} flex items-center justify-between gap-3 transition">
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">${item.category}</span>
+                        <h4 class="text-xs font-extrabold text-white mt-0.5">${item.name}</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${item.desc}</p>
+                        <p class="text-xs font-extrabold text-orange-400 mt-1.5">Est. ${formatRupiah(item.price)}</p>
+                    </div>
+                    <button type="button" onclick="toggleCartItem('${item.id}')" class="px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 flex items-center gap-1 transition active:scale-95 ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-800 hover:bg-orange-500 text-white'}">
+                        <i data-lucide="${isSelected ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+                        ${isSelected ? 'Dipilih' : 'Pilih'}
+                    </button>
+                </div>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function toggleCartItem(itemId) {
+            if (selectedCartIds.includes(itemId)) {
+                selectedCartIds = selectedCartIds.filter(id => id !== itemId);
+                showToast('Item dihapus dari estimasi');
+            } else {
+                selectedCartIds.push(itemId);
+                showToast('Ditambahkan ke estimasi servis');
+            }
+            renderCatalog();
+            syncCartUI();
+        }
+
+        function clearCart() {
+            selectedCartIds = [];
+            renderCatalog();
+            syncCartUI();
+            showToast('Daftar estimasi dikosongkan');
+        }
+
+        function quickAddAndGo(itemId) {
+            if (!selectedCartIds.includes(itemId)) {
+                selectedCartIds.push(itemId);
+            }
+            renderCatalog();
+            syncCartUI('booking');
+            switchTab('booking');
+            showToast('Layanan ditambahkan ke form booking');
+        }
+
+        function selectPromoAndBook() {
+            if (!selectedCartIds.includes('pkt-promo')) {
+                selectedCartIds.push('pkt-promo');
+            }
+            renderCatalog();
+            switchTab('booking');
+            showToast('Paket Promo Hemat 20% dipilih!');
+        }
+
+        function triggerEmergencyBooking() {
+            if (!selectedCartIds.includes('pkt-3')) {
+                selectedCartIds.push('pkt-3');
+            }
+            renderCatalog();
+            switchTab('booking');
+
+            // Otomatis pilih radio "Panggil Mekanik / Darurat"
+            const emergencyRadio = document.querySelector('input[name="serviceMode"][value="Panggil Mekanik / Darurat"]');
+            if (emergencyRadio) {
+                emergencyRadio.checked = true;
+                toggleAddressField();
+            }
+            showToast('Mode Darurat / Home Service aktif!');
+        }
+
+        function syncCartUI(currentTabOverride) {
+            const selectedObjects = catalogItems.filter(i => selectedCartIds.includes(i.id));
+            const totalPrice = selectedObjects.reduce((sum, item) => sum + item.price, 0);
+
+            // 1. Update Floating Bar
+            const floatingBar = document.getElementById('floatingEstimateBar');
+            const isBookingTab = currentTabOverride === 'booking' || !document.getElementById('tab-booking').classList.contains('hidden');
+
+            if (selectedObjects.length > 0 && !isBookingTab) {
+                floatingBar.classList.remove('hidden');
+                document.getElementById('floatingItemCount').textContent = `${selectedObjects.length} Layanan / Part Dipilih`;
+                document.getElementById('floatingTotalPrice').textContent = formatRupiah(totalPrice);
+            } else {
+                floatingBar.classList.add('hidden');
+            }
+
+            // 2. Update Badge di Bottom Nav
+            const navBadge = document.getElementById('navBookingBadge');
+            if (selectedObjects.length > 0) {
+                navBadge.textContent = selectedObjects.length;
+                navBadge.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+            }
+
+            // 3. Update Daftar Item di Form Booking
+            const bookingListEl = document.getElementById('bookingSelectedItemsList');
+            const bookingTotalEl = document.getElementById('bookingTotalEstimate');
+
+            if (selectedObjects.length === 0) {
+                bookingListEl.innerHTML = `<p class="text-[11px] text-slate-500 italic">Belum ada layanan/sparepart dipilih. Klik "+ Tambah Item" atau tulis keluhan di bawah.</p>`;
+            } else {
+                bookingListEl.innerHTML = selectedObjects.map(item => `
+                    <div class="flex items-center justify-between text-xs bg-charcoal-900 px-2.5 py-1.5 rounded-xl border border-slate-800">
+                        <span class="text-slate-200 truncate pr-2">${item.name}</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-bold text-orange-400">${formatRupiah(item.price)}</span>
+                            <button type="button" onclick="toggleCartItem('${item.id}')" class="text-slate-500 hover:text-red-400">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            bookingTotalEl.textContent = formatRupiah(totalPrice);
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // FORM BOOKING SERVIS & WHATSAPP
+        // =========================================================================
+        function toggleAddressField() {
+            const selectedMode = document.querySelector('input[name="serviceMode"]:checked')?.value;
+            const addrWrap = document.getElementById('emergencyAddressWrap');
+            const addrInput = document.getElementById('bookLocation');
+
+            if (selectedMode === 'Panggil Mekanik / Darurat') {
+                addrWrap.classList.remove('hidden');
+                addrInput.required = true;
+            } else {
+                addrWrap.classList.add('hidden');
+                addrInput.required = false;
+            }
+        }
+
+        function detectMotorLocation() {
+            const addrInput = document.getElementById('bookLocation');
+            showToast('Mendeteksi titik lokasi Anda...');
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        const lat = pos.coords.latitude.toFixed(5);
+                        const lng = pos.coords.longitude.toFixed(5);
+                        addrInput.value = `Lokasi GPS (${lat}, ${lng}) - Jl. Raya Kalirejo, Lampung Tengah`;
+                        showToast('Titik koordinat berhasil ditambahkan!');
+                    },
+                    () => {
+                        addrInput.value = 'Jl. Raya Kalirejo (Dekat Simpang Pasar), Lampung Tengah';
+                        showToast('Alamat perkiraan terisi');
+                    },
+                    { timeout: 3000 }
+                );
+            } else {
+                addrInput.value = 'Jl. Raya Kalirejo, Lampung Tengah';
+            }
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+
+            const mode = document.querySelector('input[name="serviceMode"]:checked').value;
+            const location = document.getElementById('bookLocation').value.trim();
+            const name = document.getElementById('bookName').value.trim();
+            const phone = document.getElementById('bookPhone').value.trim();
+            const bike = document.getElementById('bookBike').value.trim();
+            const plate = document.getElementById('bookPlate').value.trim().toUpperCase() || '-';
+            const date = document.getElementById('bookDate').value;
+            const time = document.getElementById('bookTime').value;
+            const notes = document.getElementById('bookNotes').value.trim() || 'Tidak ada catatan tambahan';
+
+            const selectedObjects = catalogItems.filter(i => selectedCartIds.includes(i.id));
+            const totalEstimate = selectedObjects.reduce((sum, i) => sum + i.price, 0);
+            const itemsSummary = selectedObjects.length > 0
+                ? selectedObjects.map(i => `${i.name} (${formatRupiah(i.price)})`).join(', ')
+                : 'Pengecekan / Konsultasi Umum di Bengkel';
+
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            const bookingCode = `SRV-2026-${randomDigits}`;
+
+            const newBooking = {
+                id: 'bk-' + Date.now(),
+                code: bookingCode,
+                mode: mode,
+                location: location,
+                name: name,
+                phone: phone,
+                bike: bike,
+                plate: plate,
+                date: date,
+                time: time,
+                items: selectedObjects,
+                totalEstimate: totalEstimate,
+                notes: notes,
+                status: 'Menunggu Konfirmasi',
+                createdAt: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            };
+
+            bookingHistory.unshift(newBooking);
+            saveBookingsToStorage();
+            renderBookingHistory();
+
+            // Tampilkan Struk di Modal
+            document.getElementById('receiptCode').textContent = bookingCode;
+            document.getElementById('receiptName').textContent = name;
+            document.getElementById('receiptBike').textContent = `${bike} (${plate})`;
+            document.getElementById('receiptSchedule').textContent = `${date} • ${time}`;
+            document.getElementById('receiptTotal').textContent = formatRupiah(totalEstimate);
+
+            // Rangkai pesan WhatsApp otomatis
+            const waNumber = '6281279880099';
+            const waMessage =
+`Halo *BENGKEL MOTOR MANDIRI JAYA*, saya ingin konfirmasi Booking Servis:
+
+• *Kode Booking:* ${bookingCode}
+• *Metode Layanan:* ${mode}${mode.includes('Darurat') ? `\n• *Lokasi Motor:* ${location}` : ''}
+• *Nama Pelanggan:* ${name} (${phone})
+• *Motor / No. Pol:* ${bike} (${plate})
+• *Jadwal:* ${date} | ${time}
+• *Layanan/Part:* ${itemsSummary}
+• *Estimasi Biaya:* ${formatRupiah(totalEstimate)}
+• *Keluhan:* ${notes}
+
+Mohon konfirmasi ketersediaan slot mekanik. Terima kasih.`;
+
+            document.getElementById('receiptWaBtn').href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+
+            const modal = document.getElementById('receiptModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Reset Form & Keranjang
+            document.getElementById('bookingForm').reset();
+            setDefaultBookingDate();
+            toggleAddressField();
+            selectedCartIds = [];
+            renderCatalog();
+            syncCartUI();
+            lucide.createIcons();
+        }
+
+        function closeReceiptAndViewHistory() {
+            const modal = document.getElementById('receiptModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            switchTab('profil');
+        }
+
+        // =========================================================================
+        // RIWAYAT BOOKING (LOCALSTORAGE + SIMULASI UBAH STATUS)
+        // =========================================================================
+        function loadBookingsFromStorage() {
+            try {
+                const raw = localStorage.getItem(BOOKINGS_STORAGE_KEY);
+                bookingHistory = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                bookingHistory = [];
+            }
+        }
+
+        function saveBookingsToStorage() {
+            try {
+                localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(bookingHistory));
+            } catch (e) {
+                console.error('Gagal menyimpan riwayat booking:', e);
+            }
+        }
+
+        function cycleBookingStatus(bookingId) {
+            const idx = bookingHistory.findIndex(b => b.id === bookingId);
+            if (idx === -1) return;
+
+            const order = ['Menunggu Konfirmasi', 'Sedang Dikerjakan', 'Selesai'];
+            const nextIndex = (order.indexOf(bookingHistory[idx].status) + 1) % order.length;
+            bookingHistory[idx].status = order[nextIndex];
+
+            saveBookingsToStorage();
+            renderBookingHistory();
+            showToast(`Status diubah: ${order[nextIndex]}`);
+        }
+
+        function getBookingStatusBadge(status) {
+            if (status === 'Selesai') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Selesai</span>`;
+            }
+            if (status === 'Sedang Dikerjakan') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-500/20 text-orange-400 border border-orange-500/30 animate-pulse">Sedang Dikerjakan</span>`;
+            }
+            return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">Menunggu Konfirmasi</span>`;
+        }
+
+        function renderBookingHistory() {
+            const container = document.getElementById('bookingHistoryContainer');
+            document.getElementById('historyCountBadge').textContent = `${bookingHistory.length} booking`;
+
+            if (bookingHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-charcoal-900 rounded-3xl p-6 text-center border border-slate-800 space-y-2">
+                        <div class="w-11 h-11 mx-auto rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center">
+                            <i data-lucide="calendar-x" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs font-extrabold text-white">Belum Ada Riwayat Booking</p>
+                        <p class="text-[11px] text-slate-400">Jadwalkan servis motor Anda sekarang tanpa perlu antre di bengkel.</p>
+                        <button onclick="switchTab('booking')" class="mt-2 px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-extrabold">
+                            Booking Servis Sekarang
+                        </button>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = bookingHistory.map(b => `
+                <div class="bg-charcoal-900 p-4 rounded-2xl border border-slate-800 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-orange-400">${b.code}</span>
+                        ${getBookingStatusBadge(b.status)}
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-extrabold text-white">${b.bike} <span class="text-slate-400 font-semibold">(${b.plate})</span></h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">${b.mode} • ${b.date} (${b.time})</p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">Estimasi Biaya</span>
+                            <span class="text-xs font-extrabold text-white">${formatRupiah(b.totalEstimate)}</span>
+                        </div>
+                        <button onclick="cycleBookingStatus('${b.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 flex items-center gap-1 transition" title="Klik untuk simulasi perubahan status">
+                            <i data-lucide="refresh-cw" class="w-3 h-3 text-orange-400"></i>
+                            Simulasi Status
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // HELPERS
+        // =========================================================================
+        function copyWorkshopAddress() {
+            const addr = 'Bengkel Motor Mandiri Jaya - Jl. Raya Lintas Tengah No. 88, Kec. Kalirejo, Kab. Lampung Tengah, Lampung 34174';
+            const temp = document.createElement('textarea');
+            temp.value = addr;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Alamat bengkel berhasil disalin!');
+            } catch (e) {
+                showToast('Gagal menyalin alamat');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function showToast(message) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = message;
+            box.classList.remove('hidden');
+            setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
